@@ -112,7 +112,7 @@ From 0.5.72 it uses:
 | runs on hosted Linux nodes (the daemon supervises it) | `launch` keyed by Rust target triple; `placement: "cloud"` |
 | publishes the Tesla public key without auth | manifest `publish` → `/.well-known/appspecific/com.tesla.3p.public-key.pem` from file `tesla/public-key.pem` |
 | sealed secrets | `/v1/plugins/self/secrets[/{key}]` (GET of a value: the sidecar's key only) |
-| OAuth sign-in hand-off | `POST /v1/plugins/self/oauth/pending`; the page posts `{type:"hearthloom-oauth"}` to the dashboard; Tesla redirects to `/plugins/htesla/oauth/callback`; `POST /v1/plugins/self/oauth/take` |
+| OAuth sign-in hand-off | `POST /v1/plugins/self/oauth/pending`; the page calls `h.signIn()` (the node's `/assets/ember.js`, which every page loads instead of a copy of the handshake) and the dashboard opens it; Tesla redirects to `/plugins/htesla/oauth/callback`; `POST /v1/plugins/self/oauth/take` |
 | event hints | `GET /v1/bus/stream`: embers hear `plugin.oauth` and `operational.changed`. Keep the short poll fallback; hints are best-effort. |
 | movement layer | `POST /v1/ingest/movement` (`ingest` scope; the daemon stamps subject `vehicle:htesla:<id>`) |
 | episodes, notifications | `POST /v1/ingest` (`ingest`), `POST /v1/notifications` (`notify`, dedupe key `htesla-cost:<YYYY-MM>:<80\|100>`) |

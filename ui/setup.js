@@ -338,8 +338,8 @@
       const p = new URLSearchParams({ response_type: "code", client_id: c.client_id, redirect_uri: c.redirect_uri, scope: c.scopes, state });
       const authorizeUrl = `https://auth.tesla.com/oauth2/v3/authorize?${p.toString()}`;
       await h.oauthPending(state, authorizeUrl);
-      // ask the shell to open exactly the address the daemon now holds
-      parent.postMessage({ type: "hearthloom-oauth" }, "*");
+      // ask the dashboard to open exactly the address the daemon now holds
+      h.signIn();
       await queue("signin_started");
     } catch (e) {
       if (note) note.textContent = `Couldn't start sign-in: ${e.message}`;
